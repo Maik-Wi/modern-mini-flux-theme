@@ -1,19 +1,19 @@
-/* ── Miniflux Custom CSS · Feedbin-Look ──────────────────────────────
-   Hell:  Feedbin Light
-   Dunkel: Feedbin Dark (via prefers-color-scheme)
-   Einspaltiges Layout bleibt erhalten.                              */
+/* ── Miniflux Custom CSS · Feedbin look ──────────────────────────────
+   Light: Feedbin Light
+   Dark:  Feedbin Dark (via prefers-color-scheme)
+   The single-column layout is preserved.                              */
 
 /* ═══════════════ Light ═══════════════ */
 :root {
   --font-family: -apple-system, system-ui, "Helvetica Neue", Helvetica,
     Arial, sans-serif;
-  /* Serif für den Fließtext. Auf Sans umstellen: --font-serif: var(--font-family); */
+  /* Serif body text. To switch to sans-serif: --font-serif: var(--font-family); */
   --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia,
     serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* eigene Tokens */
+  /* Custom tokens */
   --surface: #fafafa;
   --surface-hover: #f3f3f3;
   --hairline: #e8e8e8;
@@ -24,13 +24,13 @@
   --radius: 6px;
   --ease: cubic-bezier(0.2, 0, 0.2, 1);
 
-  /* schwebende Leiste (Apple-Look) */
+  /* Floating toolbar (Apple-inspired look) */
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(0, 0, 0, 0.09);
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.18),
     0 1px 2px rgba(0, 0, 0, 0.08);
 
-  /* Miniflux-Variablen */
+  /* Miniflux variables */
   --body-color: #39404b;
   --body-background: #ffffff;
   --hr-border-color: #e8e8e8;
@@ -282,7 +282,7 @@
   }
 }
 
-/* ═══════════════ Basis ═══════════════ */
+/* ═══════════════ Base ═══════════════ */
 html {
   color-scheme: light dark;
   font-size: 100%;
@@ -296,7 +296,7 @@ body {
   font-family: var(--font-family);
   font-weight: 400;
   line-height: 1.5;
-  padding-bottom: 6rem; /* Platz für die schwebende Leiste */
+  padding-bottom: 6rem; /* Space for the floating toolbar */
 }
 
 h1,
@@ -316,13 +316,13 @@ h3,
   outline-offset: 2px;
 }
 
-/* Trennlinien durchgehend dünn und durchgezogen */
+/* Keep dividers thin and solid throughout */
 hr {
   border: 0;
   border-top: 1px solid var(--hr-border-color);
 }
 
-/* ═══════════════ Header: zentrierte Icon-Leiste ═══════════════ */
+/* ═══════════════ Header: centered icon toolbar ═══════════════ */
 .header {
   border-bottom: 1px solid var(--hairline);
   margin-bottom: 1.5rem;
@@ -337,12 +337,12 @@ hr {
   gap: 0.5rem;
 }
 
-/* Logo raus */
+/* Hide the logo */
 .header nav .logo {
   display: none;
 }
 
-/* Zentriert – ID, weil Miniflux #header-menu selbst stylt */
+/* Center the menu; use the ID because Miniflux styles #header-menu directly */
 #header-menu {
   display: flex;
   flex-direction: row;
@@ -369,7 +369,7 @@ hr {
   margin: 0;
 }
 
-/* „(+)“ raus */
+/* Hide the “(+)” link */
 #header-menu a[href$="/subscribe"] {
   display: none;
 }
@@ -383,7 +383,7 @@ hr {
   color: inherit;
 }
 
-/* Icon-Knopf: Label liegt als Textknoten dahinter und wird weggeschnitten */
+/* Icon button: the label follows as a text node and is clipped */
 #header-menu a,
 #header-menu .logout-button {
   display: inline-flex;
@@ -408,7 +408,7 @@ hr {
   transition: max-width 0.24s var(--ease);
 }
 
-/* Label nur beim aktiven Tab, kein Hover-Effekt */
+/* Show the label only for the active tab, with no hover effect */
 #header-menu li.active > a,
 #header-menu a.active,
 #header-menu li.active .logout-button {
@@ -416,7 +416,7 @@ hr {
   color: var(--header-active-link-color);
 }
 
-/* Zähler nur beim aktiven Tab, Zahlen gleich breit */
+/* Show counters only for the active tab, using tabular numerals */
 #header-menu .unread-counter-wrapper,
 #header-menu .error-feeds-counter-wrapper {
   display: none;
@@ -430,11 +430,11 @@ hr {
   display: inline;
 }
 
-/* ═══════════════ Aktionen unter der Seiten-Headline ═══════════════ */
-/* Gilt für jede benannte Nav (Ungelesen Menü, Abonnements Menü, …) */
+/* ═══════════════ Actions below the page heading ═══════════════ */
+/* Applies to every named navigation region (Unread menu, Subscriptions menu, etc.) */
 
-/* Textknoten auf jeder Ebene entschärfen – Miniflux streut Kommas
-   zwischen die Listeneinträge, teils ausserhalb der ul */
+/* Suppress text nodes at every level: Miniflux inserts commas
+   between list items, sometimes outside the ul */
 nav[aria-label],
 nav[aria-label] ul,
 nav[aria-label] li {
@@ -463,7 +463,7 @@ nav[aria-label] form {
   margin: 0;
 }
 
-/* Miniflux setzt zwischen den Einträgen Trennzeichen – komplett raus */
+/* Remove all separators that Miniflux inserts between items */
 nav[aria-label] *::before,
 nav[aria-label] *::after {
   content: none !important;
@@ -481,7 +481,7 @@ nav[aria-label] svg {
   color: inherit;
 }
 
-/* Standard: nur das Symbol, Text ist abgeschnitten */
+/* Default: show only the icon, with the text clipped */
 nav[aria-label] a,
 nav[aria-label] button,
 .page-link,
@@ -511,7 +511,7 @@ nav[aria-label] button,
     color 0.15s var(--ease);
 }
 
-/* Text erst nach ~0,5 s Hover einblenden */
+/* Reveal text after hovering for about 0.5 seconds */
 nav[aria-label] a:hover,
 nav[aria-label] button:hover,
 .page-link:hover,
@@ -522,7 +522,7 @@ nav[aria-label] button:hover,
   transition-delay: 0.5s, 0s, 0s;
 }
 
-/* Tastaturfokus ohne Verzögerung */
+/* Show keyboard focus without delay */
 nav[aria-label] a:focus-visible,
 nav[aria-label] button:focus-visible,
 .page-link:focus-visible,
@@ -532,7 +532,7 @@ nav[aria-label] button:focus-visible,
   color: var(--title-color);
 }
 
-/* ═══════════════ Artikelliste ═══════════════ */
+/* ═══════════════ Article list ═══════════════ */
 .item {
   padding: var(--item-padding) 0.5rem;
   border: 0;
@@ -563,7 +563,7 @@ nav[aria-label] button:focus-visible,
   text-decoration: none;
 }
 
-/* Favicon im Titel raus */
+/* Hide the favicon in the title */
 .item-title img {
   display: none;
 }
@@ -580,7 +580,7 @@ nav[aria-label] button:focus-visible,
   text-decoration: none;
 }
 
-/* Meta-Zeile: Infos links, Aktionen rechts */
+/* Metadata row: information on the left, actions on the right */
 .item-meta {
   display: flex;
   flex-wrap: wrap;
@@ -615,14 +615,14 @@ nav[aria-label] button:focus-visible,
   color: inherit;
 }
 
-/* Keine Trenner – weder Komma noch Strich, egal wo sie herkommen */
+/* Remove all separators, whether commas or dashes, regardless of their source */
 .item-meta-info *::before,
 .item-meta-info *::after {
   content: none !important;
   display: none !important;
 }
 
-/* Feed-Titel bleibt ein Link */
+/* Keep the feed title as a link */
 .item-meta-info a,
 .item-meta-info a:visited {
   color: inherit;
@@ -635,7 +635,7 @@ nav[aria-label] button:focus-visible,
   text-decoration: underline;
 }
 
-/* Aktionen: nur Icons, rechtsbündig */
+/* Actions: right-aligned icons only */
 .item-meta-icons {
   display: flex;
   align-items: center;
@@ -689,7 +689,7 @@ nav[aria-label] button:focus-visible,
   color: inherit;
 }
 
-/* Textlabels der Icons raus */
+/* Hide icon text labels */
 .item-meta-icons .icon-label {
   display: none;
 }
@@ -702,7 +702,7 @@ nav[aria-label] button:focus-visible,
   color: var(--title-color);
 }
 
-/* Ausgewählter Eintrag: dezente Fläche + Akzentkante */
+/* Selected entry: subtle background and accent border */
 .current-item {
   background: var(--surface-hover);
   box-shadow: inset 3px 0 0 var(--accent);
@@ -714,7 +714,7 @@ nav[aria-label] button:focus-visible,
   border-radius: var(--radius);
 }
 
-/* ═══════════════ Artikel ▸ Kopf ═══════════════ */
+/* ═══════════════ Article ▸ Header ═══════════════ */
 .entry header {
   max-width: 34em;
   margin: 1rem auto 1.75rem;
@@ -733,7 +733,7 @@ nav[aria-label] button:focus-visible,
   color: var(--title-color);
 }
 
-/* Titel-Link bleibt hell (auch als besuchter Link) */
+/* Keep the title link light, including visited links */
 .entry header h1 a,
 .entry header h1 a:link,
 .entry header h1 a:visited,
@@ -743,7 +743,7 @@ nav[aria-label] button:focus-visible,
   text-decoration: none;
 }
 
-/* Meta unter dem Titel: zentriert, Autor über Quelle */
+/* Metadata below the title: centered, with the author above the source */
 .entry-meta {
   display: flex;
   flex-direction: column;
@@ -758,7 +758,7 @@ nav[aria-label] button:focus-visible,
   font-variant-numeric: tabular-nums;
 }
 
-/* font-size: 0 schluckt den „– “-Textknoten vor dem Autor */
+/* font-size: 0 hides the “– ” text node before the author */
 .entry-meta .entry-author {
   order: 1;
   font-size: 0;
@@ -781,7 +781,7 @@ nav[aria-label] button:focus-visible,
   color: var(--text-muted);
 }
 
-/* Kategorie und Lesezeit ausblenden; Datum bleibt als Artikel-Metadatum sichtbar. */
+/* Hide the category and reading time; keep the date visible as article metadata. */
 .entry-meta .entry-category,
 .entry-meta .category,
 .entry-meta .entry-time,
@@ -790,7 +790,7 @@ nav[aria-label] button:focus-visible,
   display: none;
 }
 
-/* Favicon und die nackte URL ausblenden */
+/* Hide the favicon and the bare URL */
 .entry header img {
   display: none;
 }
@@ -799,7 +799,7 @@ nav[aria-label] button:focus-visible,
   display: none;
 }
 
-/* Titel- und Feed-Link bleiben */
+/* Keep the title and feed links */
 .entry header h1 a[href^="http"],
 .entry header .entry-title a[href^="http"],
 .entry header .entry-website a[href^="http"] {
@@ -824,20 +824,20 @@ nav[aria-label] button:focus-visible,
   line-height: 1.4;
 }
 
-/* Anhänge raus */
+/* Hide attachments */
 .entry-enclosures,
 .entry-enclosure {
   display: none;
 }
 
-/* Schlagworte raus (inkl. „Stichworte:“ und Aufklapper) */
+/* Hide tags, including the “Tags:” label and disclosure control */
 .entry-tags,
 .entry header details,
 .entry header summary {
   display: none;
 }
 
-/* ═══════════════ Artikel-Aktionen: schwebende Leiste ═══════════════ */
+/* ═══════════════ Article actions: floating toolbar ═══════════════ */
 .entry-actions {
   position: fixed;
   inset: auto 0 1.25rem 0;
@@ -901,7 +901,7 @@ nav[aria-label] button:focus-visible,
   background: none;
   color: var(--header-link-color);
   font-family: inherit;
-  font-size: 0; /* Labels dauerhaft aus */
+  font-size: 0; /* Always hide labels */
   line-height: 1;
   overflow: hidden;
   white-space: nowrap;
@@ -917,7 +917,7 @@ nav[aria-label] button:focus-visible,
   color: var(--header-link-hover-color);
 }
 
-/* Vorlesen: aktiver Zustand und nur für Screenreader sichtbare Rückmeldung. */
+/* Read aloud: active state and screen-reader-only feedback. */
 .entry-actions ul .entry-speech-button[aria-pressed="true"] {
   background: var(--surface-hover);
   color: var(--header-link-hover-color);
@@ -947,14 +947,14 @@ nav[aria-label] button:focus-visible,
   border: 0;
 }
 
-/* Leere Blöcke nicht mit Abstand mitschieben */
+/* Do not add spacing for empty blocks */
 .entry-tags:empty,
 .entry-enclosures:empty,
 .entry-actions ul:empty {
   display: none;
 }
 
-/* ═══════════════ Artikel ▸ Text ═══════════════ */
+/* ═══════════════ Article ▸ Body ═══════════════ */
 .entry-content {
   max-width: var(--content-reading-width);
   margin: 0 auto;
@@ -999,7 +999,7 @@ nav[aria-label] button:focus-visible,
 .entry-content h5,
 .entry-content h6 { font-size: 1.02rem; }
 
-/* Links und besuchte Links identisch */
+/* Style unvisited and visited links identically */
 .entry-content a,
 .entry-content a:link,
 .entry-content a:visited {
@@ -1014,7 +1014,7 @@ nav[aria-label] button:focus-visible,
   text-decoration-thickness: 2px;
 }
 
-/* Zitate: Schriftart und Größe aus dem Feed-Inhalt neutralisieren */
+/* Quotes: override fonts and sizes supplied by feed content */
 .entry-content blockquote {
   margin: 1.75rem 0;
   padding: 0.15rem 0 0.15rem 1.1rem;
@@ -1052,7 +1052,7 @@ nav[aria-label] button:focus-visible,
   color: var(--text-muted);
 }
 
-/* Bilder ohne Rahmen */
+/* Images without borders */
 .entry-content img,
 .entry-content picture,
 .entry-content video,
@@ -1167,12 +1167,12 @@ nav[aria-label] button:focus-visible,
   text-align: left;
 }
 
-/* Trennlinie zwischen Artikel und Pagination raus */
+/* Hide the divider between the article and pagination */
 .entry hr:not(.entry-content hr) {
   display: none;
 }
 
-/* ═══════════════ Steuerelemente / Blättern ═══════════════ */
+/* ═══════════════ Controls / Pagination ═══════════════ */
 input,
 select,
 textarea,
@@ -1182,7 +1182,7 @@ input[type="submit"] {
   border-radius: var(--radius);
 }
 
-/* ═══════════════ Animationen ═══════════════ */
+/* ═══════════════ Animations ═══════════════ */
 @media (prefers-reduced-motion: no-preference) {
   a,
   button,
@@ -1211,7 +1211,7 @@ input[type="submit"] {
     transform: translateY(0);
   }
 
-  /* Bewusst ohne transform: das würde position: fixed der Aktionsleiste brechen */
+  /* Intentionally omit transform: it would break the toolbar's fixed positioning */
   .entry {
     animation: entry-in 0.25s var(--ease) both;
   }
@@ -1249,7 +1249,7 @@ input[type="submit"] {
   }
 }
 
-/* ═══════════════ Schmal ═══════════════ */
+/* ═══════════════ Narrow screens ═══════════════ */
 @media (max-width: 600px) {
   .entry header,
   .entry-content {
@@ -1306,7 +1306,7 @@ input[type="submit"] {
   }
 }
 
-/* ═══════════════ Einheitliches Designsystem ═══════════════ */
+/* ═══════════════ Unified design system ═══════════════ */
 :root {
   --space-1: 0.35rem;
   --space-2: 0.65rem;
@@ -1380,7 +1380,7 @@ main {
   color: inherit;
 }
 
-/* Gemeinsame, vollständig sichtbare Navigation mit erkennbarer Auswahl */
+/* Shared, fully visible navigation with a clear selected state */
 .header {
   margin: 0 0 var(--space-5);
   padding: var(--space-3) 0;
@@ -1479,8 +1479,8 @@ main {
   fill: currentColor;
 }
 
-/* Untermenüs (Einstellungen, Feed-Aktionen und ähnliche Bereiche)
-   verwenden dieselbe Pill-Optik wie die Hauptnavigation. */
+/* Submenus (settings, feed actions, and similar sections)
+   use the same pill styling as the main navigation. */
 nav[aria-label] ul {
   gap: 0.35rem;
   margin: 0.45rem 0 0;
@@ -1521,7 +1521,7 @@ nav[aria-label] button:focus-visible,
   transition-delay: 0s;
 }
 
-/* Einheitliche Abstände, Felder und Aktionsknöpfe für alle Formulare */
+/* Consistent spacing, fields, and action buttons across all forms */
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
 select,
 textarea {
@@ -1687,7 +1687,7 @@ legend {
   font-size: 0.83rem;
 }
 
-/* Tabellen für Benutzer-, Sitzungs-, API-Key- und Passkey-Listen */
+/* Tables for user, session, API key, and passkey lists */
 table:not(.entry-content table) {
   width: 100%;
   margin: 0 0 var(--space-4);
@@ -1754,7 +1754,7 @@ table:not(.entry-content table) tr:hover {
   font-size: 0.75rem;
 }
 
-/* Listen bleiben ruhig, aber Auswahl und Interaktion sind eindeutig */
+/* Keep lists understated while making selection and interaction clear */
 .item {
   border-radius: var(--radius-sm);
   transition: background-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
@@ -1811,7 +1811,7 @@ table:not(.entry-content table) tr:hover {
   color: var(--accent);
 }
 
-/* Dialog und schwebende Artikelaktionen greifen dieselben Tokens auf */
+/* Dialogs and floating article actions share the same tokens */
 dialog {
   box-sizing: border-box;
   width: min(calc(100% - 2rem), 42rem);
@@ -1917,7 +1917,7 @@ dialog::backdrop {
   }
 }
 
-/* ═══════════════ Suche ═══════════════ */
+/* ═══════════════ Search ═══════════════ */
 .search-form {
   display: flex;
   flex-direction: column;
@@ -1997,7 +1997,7 @@ dialog::backdrop {
   }
 }
 
-/* ═══════════════ Einstellungen ═══════════════ */
+/* ═══════════════ Settings ═══════════════ */
 main > form:has(#form-cjk-reading-speed) {
   display: grid;
   gap: 1rem;
@@ -2209,7 +2209,7 @@ body:has(#form-cjk-reading-speed) .page-header nav[aria-label] a:hover {
   margin-inline: auto;
 }
 
-/* ═══════════════ Ruhige Icon-Navigation ═══════════════ */
+/* ═══════════════ Understated icon navigation ═══════════════ */
 :root {
   --shadow-card: none;
   --shadow-float: none;
@@ -2445,8 +2445,8 @@ main > form:has(#form-cjk-reading-speed) > fieldset > legend {
   }
 }
 
-/* Endgültige Vorgabe für die Hauptnavigation: zentriert, Logo aus und
-   Text nur am aktiven Menüpunkt – auch nach den responsiven Regeln. */
+/* Final main navigation overrides: centered, logo hidden, and
+   text only on the active item, including after responsive rules. */
 .header nav .logo {
   display: none;
 }
